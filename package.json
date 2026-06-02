@@ -1,0 +1,13 @@
+{
+  "name": "my-fullstack-project-f-b",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "run-back": "cd stock_pneus-back && php artisan serve",
+    "run-front": "cd my_Stock_penus-front && npm run dev",
+    "start": "concurrently --names \"LARAVEL,REACT\" --prefix-colors \"red,cyan\" \"npm run run-back\" \"npm run run-front\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
