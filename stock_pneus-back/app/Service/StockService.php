@@ -17,25 +17,34 @@ class StockService
             'product_id' => $request->product_id,
         ])->first();
         if ($productv) {
-                  return back()->with('error', 'Variant déjà exist');
+                 return response()->json([
+           'message' => 'Variant déjà exist'
+        ], 409);
         } else {
-             $productv = new Product_varaiaents(); 
-              $productv->sku = $request->sku;
-              $productv->width = $request->width;
-              $productv->ratio = $request->ratio;
-              $productv->diameter = $request->diameter;
-              $productv->speed_index = $request->speed_index;
-              $productv->weight = $request->weight;
-            
-              $productv->product_id = $request->product_id ;
-              $productv->save(); 
-               StockMovements::create([
-        'product_varient_id' => $productv->id,
-        'user_system_id' => 3,
-        'type' => 'in',
-        'date' => now(),
-        'quantity' => $request->quantity,
+            $validated = $request->validate([
+    'sku' => 'required|string|max:255',
+    'width' => 'required|numeric',
+    'ratio' => 'required|numeric',
+    'diameter' => 'required|numeric',
+    'speed_index' => 'required|string|max:10',
+    'weight' => 'required|numeric',
+    'product_id' => 'required|exists:products,id',
+    'quantity' => 'nullable|numeric|min:0',
     ]);
+
+    $productv = new Product_varaiaents(); 
+
+    $productv->sku = $validated['sku'];
+    $productv->width = $validated['width'];
+     $productv->ratio = $validated['ratio'];
+     $productv->diameter = $validated['diameter'];
+    $productv->speed_index = $validated['speed_index'];
+    $productv->weight = $validated['weight'];
+    $productv->product_id = $validated['product_id'];
+    // nullable quantity
+    $productv->quantity = $validated['quantity'] ?? 0;
+    $productv->save();
+        
 
     return response()->json([
         'message' => 'Variant created successfully',
@@ -58,7 +67,9 @@ class StockService
          }else{
             $absqty = abs($qty) ;
             if($varient->quantity < $absqty){
-                return back()->with('error', 'Stock insuffisant');
+               return response()->json([
+    'message' => 'Stock insuffisant'
+      ], 400);
             }
              $varient->quantity -= $absqty  ;
              $type = 'out' ;
@@ -73,7 +84,9 @@ class StockService
          ]);
           $varient->save();
 
-    return back()->with('success', 'Stock updated successfully');
+    return response()->json([
+    'message' => 'Stock updated successfully'
+     ]);
   
          
     }

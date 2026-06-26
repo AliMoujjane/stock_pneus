@@ -50,7 +50,7 @@ export default function AppRoutes() {
           <Route path="/variant" element={<Varaintlist />} />
           <Route path="/variant/:id" element={<Variantdetailpage />} />
           <Route path="/addvaraint" element={<Varaintformpage />} />
-          <Route path="/editvaraint/:id" element={<VariantEditpage />} />
+          <Route path="/editvariant/:id" element={<VariantEditpage />} />
         </Route>
       </Route>
     </Routes>

@@ -11,14 +11,28 @@ use App\Models\Product ;
 
 class ProductController extends Controller
 {
+    private function formatProduct(Product $product): Product
+  {
+    if ($product->image) {
+       
+        $product->image = filter_var($product->image, FILTER_VALIDATE_URL)
+            ? $product->image
+            : asset('storage/' . $product->image); 
+    }
+    return $product;
+  }
+
     /**
      * Display a listing of the resource.
      */
    
     public function index()
     {
-        
-        return response()->json(Product::all());    
+        $products = Product::all()->map(function ($product) {
+            return $this->formatProduct($product);
+        });
+
+        return response()->json($products);
     }
 
     /**
@@ -39,7 +53,7 @@ class ProductController extends Controller
         $product = new Product() ;
         $product->name = $request->name;
         if ($request->hasFile('image')) {
-    $product->image = $request->file('image')->store('uploads','public');
+    $product->image = $request->file('image')->store('image','public');
      }    
         $product->category_id = $request->category_id ;
         $product->description = $request->description ;
@@ -54,8 +68,8 @@ class ProductController extends Controller
      */
     public function show(string $id)
     {   
-   
-    return response()->json(Product::findOrFail($id));  
+        $product = $this->formatProduct(Product::findOrFail($id));
+        return response()->json($product);
     }
 
     /**

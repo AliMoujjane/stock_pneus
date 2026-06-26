@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#f3f4f6"/>
+  <rect x="80" y="80" width="640" height="440" rx="32" fill="#e5e7eb" stroke="#cbd5e1" stroke-width="8"/>
+  <path d="M220 410c40-70 110-110 180-110s140 40 180 110" fill="#d1d5db"/>
+  <circle cx="400" cy="260" r="90" fill="#9ca3af"/>
+  <text x="400" y="545" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" fill="#6b7280">No image available</text>
+</svg>

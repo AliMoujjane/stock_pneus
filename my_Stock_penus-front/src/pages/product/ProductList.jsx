@@ -15,6 +15,7 @@ export default function Productlist() {
                 console.log(err);
             })
     }, [])
+  
     const deleteProduct = (id) => {
         axios.delete(`http://127.0.0.1:8000/api/products/${id}`)
             .then(res => {
@@ -26,14 +27,9 @@ export default function Productlist() {
 
     return (
         <div>
-            
 
-            <Link
-                to="/addproduct"
-                className="inline-flex items-center gap-2 bg-red-600 text-white px-5 py-2 rounded-lg shadow hover:bg-blue-700 transition"
-            >
-             Add Product
-            </Link>
+
+
 
             <Productlistcomp product={products} onDelet={deleteProduct} />
 

@@ -9,57 +9,31 @@ use App\Models\Product ;
 use App\service\StockService ;
 class Product_varaiaentsController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    
     public function index()
     {
-        
         return response()->json(Product_varaiaents::all());
     }
-
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
-    {
+     {
         $product= Product::all();
-        return view('productV.createV',compact('product')) ;
-    }
+        return view('productV.createV',compact('product')) ;}
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
-    {
-       $stockmovement = new StockService();
-       $stockmovement->addvarient($request);
-
-   
+    {$stockmovement = new StockService();
+     $stockmovement->addvarient($request);
     }
-
-    /**
-     * Display the specified resource.
-     */
     public function show(string $id)
     {
-       
-         return response()->json(Product_varaiaents::findOrFail($id));
+       return response()->json(Product_varaiaents::findOrFail($id));
     }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(string $id)
     {
         $product = Product::all();
-        $productv = Product_varaiaents::findOrFail($id);
-        return view('productv.editV',compact('productv','product')) ;
+        return response()->json(Product_varaiaents::findOrFail($id)); 
+       
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {     
         $request->validate([
@@ -85,10 +59,6 @@ class Product_varaiaentsController extends Controller
          $productv->save();
          
     }
-
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
         $productv =   Product_varaiaents::findOrFail($id);

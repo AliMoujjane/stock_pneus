@@ -24,7 +24,7 @@ export default function Registercomp({ onSubmit }) {
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-100">
-            <form onSubmit={handleSubmit} className="bg-white p-6 rounded-xl shadow w-80 space-y-4">
+            <form onSubmit={handleSubmit} className="bg-white p-6 rounded-xl shadow w-[600px] space-y-4">
 
                 <h2 className="text-2xl font-semibold text-center">
                     Register
@@ -34,10 +34,9 @@ export default function Registercomp({ onSubmit }) {
                 <input
                     type="text"
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Name"
+                    placeholder="Nom"
                     className="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
-
                 {/* Prenom */}
                 <input
                     type="text"
@@ -58,7 +57,7 @@ export default function Registercomp({ onSubmit }) {
                 <input
                     type="text"
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="Phone"
+                    placeholder="tele"
                     className="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
 

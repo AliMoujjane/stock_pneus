@@ -18,8 +18,6 @@ export default function ProductDetailcomp({ product }) {
             <img
                 src={
                     product.image
-                        ? `http://127.0.0.1:8000/storage/${product.image}`
-                        : "/placeholder.png"
                 }
                 alt={product.name}
                 className="w-full h-60 object-cover"

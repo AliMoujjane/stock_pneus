@@ -9,12 +9,10 @@ use App\Models\UserStock ;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 
-
 class AuthuserController extends Controller
 {
     public function login(Request $request){
-   
-    $request->validate([
+   $request->validate([
         'email' => 'required',
         'password' => 'required',
     ]);
@@ -28,10 +26,7 @@ class AuthuserController extends Controller
     return response()->json([
         'user' => $user,
         'token' => $token
-    ]);
-
-       
-    }
+    ]);}
     public function register(Request $request ){
       
          $request->validate([
@@ -56,7 +51,7 @@ class AuthuserController extends Controller
 }
     
 
-     public function logout(){
+     public function logout(Request $request){
     $request->user()->currentAccessToken()->delete();
      return response()->json([
         'message' => 'Logged out'

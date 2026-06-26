@@ -37,13 +37,7 @@ export default function Varaintlist() {
     if (!data) return <p>Loading..</p>;
     return (
 
-        <div>
-            <Link to="/addvaraint">addvariant</Link>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {data.map(v => (
-                    <Variantcard key={v.id} variant={v} onDelete={deleteVariant} onupdate={upadateQte} resulte={resulteV} />
-                ))}
-            </div>
-        </div>
+    
+                    <Variantcard  variant={data} onDelete={deleteVariant} onupdate={upadateQte} resulte={resulteV} />
     )
 }

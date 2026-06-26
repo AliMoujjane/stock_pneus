@@ -14,10 +14,13 @@ export default function Variantdetailpage(){
         .then(res=>setVariant(res.data))
         .catch(err=>console.log(err))
      }
+    
 
      ),[id])
+     console.log(variant)
      if (!variant) return <h1>Loading..</h1>
      return(
         <Varientdatailcomp variant={variant} />
      )
 }
+ 
